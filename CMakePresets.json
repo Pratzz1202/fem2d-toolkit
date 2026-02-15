@@ -1,0 +1,86 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 24,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "dev-debug",
+      "displayName": "Dev Debug",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/dev-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "BUILD_TESTING": "ON",
+        "FEM2D_ENABLE_SANITIZERS": "OFF",
+        "FEM2D_WARNINGS_AS_ERRORS": "OFF",
+        "FEM2D_ENABLE_CLANG_TIDY": "OFF",
+        "FEM2D_USE_SYSTEM_DEPS": "ON",
+        "FEM2D_ALLOW_FETCH": "OFF"
+      }
+    },
+    {
+      "name": "rel",
+      "displayName": "Release",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/rel",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "BUILD_TESTING": "OFF",
+        "CMAKE_INTERPROCEDURAL_OPTIMIZATION": "OFF",
+        "FEM2D_ENABLE_SANITIZERS": "OFF",
+        "FEM2D_WARNINGS_AS_ERRORS": "OFF",
+        "FEM2D_ENABLE_CLANG_TIDY": "OFF",
+        "FEM2D_USE_SYSTEM_DEPS": "ON",
+        "FEM2D_ALLOW_FETCH": "OFF"
+      }
+    },
+    {
+      "name": "ci",
+      "displayName": "CI",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/ci",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "BUILD_TESTING": "ON",
+        "FEM2D_ENABLE_SANITIZERS": "ON",
+        "FEM2D_WARNINGS_AS_ERRORS": "ON",
+        "FEM2D_ENABLE_CLANG_TIDY": "ON",
+        "FEM2D_USE_SYSTEM_DEPS": "OFF",
+        "FEM2D_ALLOW_FETCH": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "dev-debug",
+      "configurePreset": "dev-debug"
+    },
+    {
+      "name": "rel",
+      "configurePreset": "rel"
+    },
+    {
+      "name": "ci",
+      "configurePreset": "ci"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "dev-debug",
+      "configurePreset": "dev-debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "ci",
+      "configurePreset": "ci",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

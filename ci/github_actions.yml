@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang clang-tidy clang-format cmake ninja-build
+
+      - name: Configure
+        run: |
+          cmake --preset ci
+        env:
+          CC: clang
+          CXX: clang++
+
+      - name: Build
+        run: |
+          cmake --build --preset ci
+
+      - name: Test
+        run: |
+          ctest --preset ci
+
+      - name: Clang-format check
+        run: |
+          bash ci/format_check.sh

@@ -1,0 +1,22 @@
+# Build artifacts
+/build*/
+/build/
+/build_local/
+/out/
+
+# CMake
+/CMakeFiles/
+/CMakeCache.txt
+/cmake_install.cmake
+/CTestTestfile.cmake
+/Testing/
+
+# IDE
+/.vscode/
+/.idea/
+
+# OS
+.DS_Store
+
+# Misc
+.cache/
